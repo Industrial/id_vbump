@@ -1,10 +1,17 @@
 [package]
-name = "vbump"
+name = "id_vbump"
 version = "0.1.0"
 edition = "2024"
 authors = ["Industrial <tom.wieland@gmail.com>"]
 description = "Per-input flake.lock updates: relock one input, evaluate and dry-build every host, diff each host's closure, open one pull request per input"
 license = "MIT"
+repository = "https://github.com/Industrial/id_vbump"
+homepage = "https://github.com/Industrial/id_vbump"
+readme = "README.md"
+categories = ["command-line-utilities"]
+# The crate is the Rust and Voltaic sources; the Nix and devenv files are for
+# the repository, not for crates.io.
+include = ["src/**", "tests/**", "build.rs", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "CHANGELOG.md"]
 build = "build.rs"
 
 # Standalone crate: its own Cargo.lock for buildRustPackage, and no shared
@@ -19,8 +26,8 @@ id_effect_cli = "=0.13.0"
 # The closure diff, as a library: `vdiff --json`'s report (schema 1) without a
 # second binary on the runner. It brings nix-store-core's read-only store
 # database. default.nix roots its source at rust/tools so both paths resolve.
-vdiff = { path = "../vdiff" }
-nix-store-core = { path = "../nix-store-core" }
+vdiff = { package = "id_vdiff", version = "=0.1.0" }
+nix-store-core = { package = "id_vstore", version = "=0.1.0" }
 # flake.lock and vdiff's report are JSON.
 serde_json = "1"
 

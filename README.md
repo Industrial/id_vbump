@@ -1,4 +1,6 @@
-# vbump
+# id_vbump
+
+Crate `id_vbump`, binary `vbump` (formerly `rust/tools/vbump` in Industrial/nixos-dotfiles).
 
 vbump does per-input flake.lock updates and opens one pull request per input (GH-189).
 It replaced the single all-inputs bump of the old `.github/workflows/update-flake-lock.yml`,
