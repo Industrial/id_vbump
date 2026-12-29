@@ -25,17 +25,17 @@ id_effect = "=0.13.0"
 id_effect_cli = "=0.13.0"
 # The closure diff, as a library: `vdiff --json`'s report (schema 1) without a
 # second binary on the runner. It brings nix-store-core's read-only store
-# database. default.nix roots its source at rust/tools so both paths resolve.
-vdiff = { package = "id_vdiff", version = "=0.1.0" }
+# database.
+vdiff = { package = "id_vdiff", version = "=0.1.1" }
 nix-store-core = { package = "id_vstore", version = "=0.1.0" }
 # flake.lock and vdiff's report are JSON.
 serde_json = "1"
 
 # Voltaic as a library: build.rs compiles src/*.vlt into OUT_DIR. Pinned
-# exactly; 0.2.0 has silent miscompiles that 0.2.1 fixes.
+# exactly.
 [build-dependencies]
-voltaic-driver = "=0.3.0"
-voltaic-diag = "=0.3.0"
+voltaic-driver = "=3.1.0"
+voltaic-diag = "=3.1.0"
 
 [lib]
 name = "vbump"
