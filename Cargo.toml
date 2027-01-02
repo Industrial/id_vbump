@@ -1,6 +1,6 @@
 [package]
 name = "id_vbump"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 authors = ["Industrial <tom.wieland@gmail.com>"]
 description = "Per-input flake.lock updates: relock one input, evaluate and dry-build every host, diff each host's closure, open one pull request per input"
