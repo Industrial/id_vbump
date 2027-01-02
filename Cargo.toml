@@ -21,13 +21,13 @@ build = "build.rs"
 [dependencies]
 # One id_effect version per build (types do not unify): pinned exactly, like
 # nix-store-core and every other consumer.
-id_effect = "=0.13.0"
-id_effect_cli = "=0.13.0"
+id_effect = "=0.15.0"
+id_effect_cli = "=0.15.0"
 # The closure diff, as a library: `vdiff --json`'s report (schema 1) without a
 # second binary on the runner. It brings nix-store-core's read-only store
 # database.
-vdiff = { package = "id_vdiff", version = "=0.1.1" }
-nix-store-core = { package = "id_vstore", version = "=0.1.0" }
+vdiff = { package = "id_vdiff", version = "=0.1.2" }
+nix-store-core = { package = "id_vstore", version = "=0.3.1" }
 # flake.lock and vdiff's report are JSON.
 serde_json = "1"
 
